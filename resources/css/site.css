@@ -1,0 +1,86 @@
+/* New public site + student area. Brand variables (--brand-*) are printed by <x-ui.brand-style />. */
+@import '@fontsource-variable/nunito';
+@config "../../tailwind.site.config.js";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --c-page: 255 255 255;
+        --c-surface: 246 244 255;
+        --c-line: 230 227 242;
+        --c-ink: 31 27 58;
+        --c-muted: 87 82 122;
+        --c-faint: 140 136 166;
+        --c-streak-ink: 194 65 12;
+        --c-xp-ink: 138 90 0;
+        --c-success-ink: 27 110 46;
+        --c-success-soft: 227 245 230;
+        --c-danger-ink: 166 30 30;
+        --c-danger-soft: 255 227 227;
+        color-scheme: light;
+    }
+    .dark {
+        --c-page: 21 18 43;
+        --c-surface: 31 27 58;
+        --c-line: 46 42 79;
+        --c-ink: 243 241 255;
+        --c-muted: 185 180 214;
+        --c-faint: 125 120 160;
+        --c-streak-ink: 255 146 43;
+        --c-xp-ink: 255 212 59;
+        --c-success-ink: 105 219 124;
+        --c-success-soft: 22 58 35;
+        --c-danger-ink: 255 135 135;
+        --c-danger-soft: 70 24 30;
+        color-scheme: dark;
+    }
+    html { -webkit-tap-highlight-color: transparent; }
+    body { @apply bg-page font-sans text-ink antialiased; }
+    a { @apply text-brand-ink; }
+    :focus-visible { @apply outline outline-[3px] outline-offset-2 outline-brand; }
+    [x-cloak] { display: none !important; }
+}
+
+@layer components {
+    /* Chunky "3D" buttons: a darker bottom edge that flattens on press. */
+    .btn {
+        @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl px-6 text-[15px] font-extrabold uppercase leading-none tracking-wider no-underline transition-[transform,background-color] select-none;
+        border-bottom-width: 4px;
+    }
+    .btn:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; margin-bottom: 2px; }
+    .btn:disabled { @apply cursor-not-allowed border-line bg-line text-ink-faint; }
+    .btn-primary { @apply border-brand-dark bg-brand text-brand-on hover:brightness-110; }
+    .btn-secondary { @apply border-2 border-b-4 border-line bg-page text-brand-ink hover:bg-surface; }
+    .btn-success { @apply border-success-dark bg-success text-white hover:brightness-110; }
+    .btn-danger { @apply border-danger-dark bg-danger text-white hover:brightness-110; }
+    .btn-xp { @apply border-xp-dark bg-xp text-[#1F1B3A] hover:brightness-105; }
+    .btn-sm { @apply min-h-[44px] px-4 text-[13px]; }
+    .btn-lg { @apply min-h-[56px] px-8 text-base; }
+
+    .card { @apply rounded-3xl border-2 border-line bg-page; }
+    .card-raised { @apply rounded-3xl border-2 border-b-4 border-line bg-page; }
+    .tile { @apply rounded-3xl border-2 border-b-4 border-line bg-page text-ink no-underline transition-colors hover:bg-surface; }
+
+    .field { @apply block w-full rounded-2xl border-2 border-line bg-page px-4 py-3 text-base font-semibold text-ink placeholder:text-ink-faint focus:border-brand focus:ring-0; }
+    .label { @apply mb-1.5 block text-sm font-extrabold text-ink; }
+
+    .eyebrow { @apply text-sm font-black uppercase tracking-[0.1em] text-brand-ink; }
+
+    /* Rich text written in the admin editor (course descriptions, blog posts). */
+    .site-prose { @apply leading-relaxed text-ink; }
+    .site-prose > * + * { @apply mt-4; }
+    .site-prose h1, .site-prose h2, .site-prose h3, .site-prose h4 { @apply mt-8 font-black leading-snug; }
+    .site-prose h1 { @apply text-3xl; }
+    .site-prose h2 { @apply text-2xl; }
+    .site-prose h3 { @apply text-xl; }
+    .site-prose ul { @apply list-disc pl-6; }
+    .site-prose ol { @apply list-decimal pl-6; }
+    .site-prose li + li { @apply mt-1.5; }
+    .site-prose a { @apply font-bold underline; }
+    .site-prose img { @apply h-auto max-w-full rounded-2xl; }
+    .site-prose blockquote { @apply border-l-4 border-brand-tint pl-4 italic text-ink-muted; }
+    .site-prose table { @apply block w-full overflow-x-auto; }
+}

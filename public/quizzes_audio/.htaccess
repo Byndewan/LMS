@@ -1,0 +1,12 @@
+# Uploaded files are data, never code: do not run scripts from this folder.
+<FilesMatch "\.(?i:php\d?|phtml|phar|pht|cgi|pl|py|sh|asp|aspx|jsp)$">
+    Require all denied
+</FilesMatch>
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+Options -ExecCGI -Indexes
+AddType text/plain .php .phtml .phar

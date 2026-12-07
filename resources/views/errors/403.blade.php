@@ -1,0 +1,1 @@
+@include('site.partials.error', ['code' => 403, 'title' => 'Akses ditolak', 'text' => $exception?->getMessage() && $exception->getMessage() !== 'This action is unauthorized.' ? $exception->getMessage() : 'Kamu tidak punya akses ke halaman ini.'])
